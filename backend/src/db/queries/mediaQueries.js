@@ -1,16 +1,31 @@
-import driver from "../connection";
+import driver from "../connection.js";
+
+export async function getAllMedia(){
+    try {
+        const queryResult = await driver.executeQuery(
+           `
+                MATCH (m:Media)
+                RETURN m
+            ` 
+        );
+        console.log("Successfully fetched ", queryResult.records.length, " records.");
+        return queryResult.records;
+    } catch(err) {
+        console.log("Error: ", err);
+    }
+}
 
 
-async function getMedia(type) {
+export async function getMedia(mediaType, contentType, tone, genre) {
 
     try{
         const queryResult = await driver.executeQuery(
             `
                 MATCH (m:Media)
-                WHERE $type in labels(m)
+                WHERE ($mediaType IS NULL OR $mediaType IN labels(m)) AND ($contentType IS NULL OR m.type = $contentType) AND ($tone IS NULL OR $tone IN m.tone) AND ($genre IS NULL OR $genre IN m.genre)
                 RETURN m
             `,
-            { type }
+            { mediaType, contentType, tone, genre }
         );
         console.log("Successfully fetched ",queryResult.records.length, " records");
         return queryResult.records;
@@ -19,7 +34,7 @@ async function getMedia(type) {
     }
 }
 
-async function getMediaByTitle(title) {
+export async function getMediaByTitle(title) {
     try {
         const queryResult = await driver.executeQuery(
             `
@@ -36,59 +51,59 @@ async function getMediaByTitle(title) {
     }
 }
 
-async function getMediaByTone(tone) {
-    try{
-        const queryResult = await driver.executeQuery(
-            `
-                MATCH (m:Media)
-                WHERE m.tone = $tone
-                RETURN m
-            `,
-            { tone }
-        );
-        console.log("Successfully fetched ", queryResult.records.length," records");
-        return queryResult.records;
-    } catch(err){
-        console.log("Error message: ", err);
-    }
-}
+// export async function getMediaByTone(tone) {
+//     try{
+//         const queryResult = await driver.executeQuery(
+//             `
+//                 MATCH (m:Media)
+//                 WHERE m.tone = $tone
+//                 RETURN m
+//             `,
+//             { tone }
+//         );
+//         console.log("Successfully fetched ", queryResult.records.length," records");
+//         return queryResult.records;
+//     } catch(err){
+//         console.log("Error message: ", err);
+//     }
+// }
 
-async function getMediaByGenre(genre) {
-    try{
-        const queryResult = await driver.executeQuery(
-            `
-                MATCH (m:Media)
-                WHERE m.genre = $genre
-                RETURN m
-            `,
-            { genre}
-        )
-        console.log("Successfully fetched ", queryResult.records.length," records");
-        return queryResult.records;
-    } catch(err){
-        console.log("Error message: ", err);
-    }
-}
+// export async function getMediaByGenre(genre) {
+//     try{
+//         const queryResult = await driver.executeQuery(
+//             `
+//                 MATCH (m:Media)
+//                 WHERE m.genre = $genre
+//                 RETURN m
+//             `,
+//             { genre}
+//         )
+//         console.log("Successfully fetched ", queryResult.records.length," records");
+//         return queryResult.records;
+//     } catch(err){
+//         console.log("Error message: ", err);
+//     }
+// }
 
-async function getMediaByType(type){
-    try {
-        const queryResult = await driver.executeQuery(
-            `
-            MATCH (m:Media)
-            WHERE m.type = $type
-            RETURN m
-            `,
-            { type }
-        )
-        console.log("Successfully fetched ", queryResult.records.length," records");
-        return queryResult.records;
-    } catch(err){
-        console.log("Error message: ", err);
-    }
-}
+// export async function getMediaByType(type){
+//     try {
+//         const queryResult = await driver.executeQuery(
+//             `
+//             MATCH (m:Media)
+//             WHERE m.type = $type
+//             RETURN m
+//             `,
+//             { type }
+//         )
+//         console.log("Successfully fetched ", queryResult.records.length," records");
+//         return queryResult.records;
+//     } catch(err){
+//         console.log("Error message: ", err);
+//     }
+// }
 
 
-async function getWatching(type) {
+export async function getWatching(type) {
     try {
         const queryResult = await driver.executeQuery(
             `
@@ -105,7 +120,7 @@ async function getWatching(type) {
     }
 }
 
-async function getDropped(type) {
+export async function getDropped(type) {
     try {
         const queryResult = await driver.executeQuery(
             `
@@ -122,7 +137,7 @@ async function getDropped(type) {
     }
 }
 
-async function getToWatch(type) {
+export async function getToWatch(type) {
     try {
         const queryResult = await driver.executeQuery(
             `
@@ -139,7 +154,7 @@ async function getToWatch(type) {
     }
 }
 
-async function getWatched(type) {
+export async function getWatched(type) {
     try {
         const queryResult = await driver.executeQuery(
             `
@@ -156,7 +171,7 @@ async function getWatched(type) {
     }
 }
 
-async function getRecommendation(recommendation) {
+export async function getRecommendation(recommendation) {
     try {
         const queryResult = await driver.executeQuery(
             `
@@ -173,7 +188,7 @@ async function getRecommendation(recommendation) {
     }
 }
 
-async function getPriority(priority) {
+export async function getPriority(priority) {
     try {
         const queryResult = await driver.executeQuery(
             `
@@ -190,7 +205,7 @@ async function getPriority(priority) {
     }
 }
 
-async function getSeriesInfoByTitle(title) {
+export async function getSeriesInfoByTitle(title) {
     try {
         const queryResult = await driver.executeQuery(
             `
@@ -204,5 +219,71 @@ async function getSeriesInfoByTitle(title) {
         return queryResult.records;
     } catch(err){
         console.log("Error message: ", err);
+    }
+}
+
+export async function getAllWatched() {
+    try {
+        const queryResult = await driver.executeQuery(
+            `
+            MATCH (u:User)-[:WATCHED]->(m:Media)
+            RETURN m
+            `
+        )
+
+
+        console.log("Successfully fetched: ", queryResult.records.length, " records.");
+        return queryResult.records;
+    } catch(err) {
+        console.log("Error: ", err);
+    }
+    
+}
+
+export async function getAllWatching() {
+    try {
+        const queryResult = await driver.executeQuery(
+            `
+            MATCH (u:User)-[:WATCHING]->(m:Media)
+            RETURN m
+            `
+        )
+
+        console.log("Successfully fetched: ", queryResult.records.length, " records.");
+        return queryResult.records;
+    } catch(err) {
+        console.log("Error: ", err);
+    }
+}
+
+export async function getAllDropped() {
+    try {
+        const queryResult = await driver.executeQuery(
+            `
+            MATCH (u:User)-[:DROPPED]->(m:Media)
+            RETURN m
+            `
+        )
+
+        console.log("Successfully fetched: ", queryResult.records.length, " records.");
+        return queryResult.records;
+    } catch(err) {
+        console.log("Error: ", err);
+    }
+}
+
+export async function getAllToWatch() {
+    try {
+        const queryResult = await driver.executeQuery(
+            `
+            MATCH (u:User)-[:TO_WATCH]->(m:Media)
+            RETURN m
+            `
+        )
+
+        console.log("Successfully fetched: ", queryResult.records.length, " records.");
+        return queryResult.records;
+    } catch(err) {
+        console.log("Error: ", err);
     }
 }
