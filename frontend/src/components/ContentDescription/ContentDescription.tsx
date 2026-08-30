@@ -1,9 +1,13 @@
+import { Link } from "react-router-dom";
+import StarRating from "../StarRating/StarRating";
+import Filter from "../Filter/Filter";
+
 export default function ContentDescription() {
     return (
         <>
             <div className="content-description-container">
                 <div className="content-description-left">
-                    <button className="back-btn">Back</button>
+                    <Link to="/"><button className="back-btn">Back</button></Link>
                     <span className="content-poster">img</span>
                 </div>
 
@@ -18,21 +22,9 @@ export default function ContentDescription() {
                         minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
                         dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                     </div>
-                    <div className="content-genre-wrapper">
-                        <span className="content-genre-title">Genre</span>
-                        <div className="content-genre">
-                            <span>genre</span>
-                            <span>genre</span>
-                            <span>genre</span>
-                        </div>
-                    </div>
-                    <div className="content-tone-wrapper">
-                        <span className="content-tone-title">Tone</span>
-                        <div className="content-tone">
-                            <span>tone</span>
-                            <span>tone</span>
-                            <span>tone</span>
-                        </div>
+                    <div className="content-genre-tone-wrapper">
+                        <Filter />
+                        <StarRating />
                     </div>
                 </div>
             </div>

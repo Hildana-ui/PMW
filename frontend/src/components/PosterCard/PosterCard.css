@@ -1,0 +1,35 @@
+.poster-container {
+    margin: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));;
+    gap: 10px;
+    color: white;
+    font-weight: bold;
+    
+}
+
+
+.poster-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+img {
+    width: 200px;
+    border-radius: 10%;
+    height: 340px;
+    
+}
+
+.absolute-positioning {
+    position: absolute;
+    bottom: 0;
+    padding: 30px;
+    
+}
+
+.poster-title {
+    background: rgba(0, 0, 0, 0.5);
+}
+

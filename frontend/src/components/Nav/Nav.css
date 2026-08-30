@@ -1,0 +1,29 @@
+.nav {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-top: 10px;
+    margin-left: 20px;
+}
+
+.nav::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-btn {
+    border: 0.4px solid gainsboro;
+    border-radius: 100px;
+    width: 70px;
+    height: 18px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+}
+
+button:active {
+    background: gray;
+}
+
