@@ -4,10 +4,9 @@
     left: 0 ;
     width: 300px ;
     height: 100vh ;
-    background:palevioletred ;
+    background:var(--sidebarBg) ;
     z-index: 100 ;
-    padding-left: 10px;
-    padding-top: 20px;
+    padding: 20px;
 }
 
 .sidebar-backdrop {
@@ -15,14 +14,36 @@
     inset: 0;
     z-index: 99;
 }
-span {
+
+.theme span {
     padding-bottom: 20px;
+    color: var(--textSecondary);
+}
+
+.title {
+    color: var(--textPrimary);
+    font-size: x-large;
+    font-weight: bold;
 }
 
 
-.watch-list button {
+.watch-list-link {
     background: none;
-    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: start;
+    flex: 1;
+    color: var(--textSecondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+.watch-list-link:focus {
+    background: var(--accentSoft);
 }
 
 .watch-list {
@@ -30,13 +51,46 @@ span {
     flex-direction: column;
     padding-top: 28px;
     gap: 10px;
+    margin: 10px;
+    
 }
+
+.watch-list div {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
 
 .theme {
     display: flex;
     flex-direction: column;
     padding-top: 20px;
     gap: 10px;
+    margin: 10px;
 }
 
+.dropped-icon {
+    color: red;
+}
 
+.check-icon {
+    font-weight: bolder;
+    color: var(--textSecondary);
+}
+
+.bookmark-icon {
+    color: rgba(0, 140, 255, 0.821);
+    font-weight: bolder;
+}
+
+.play-icon {
+    color: greenyellow;
+    font-weight: bolder;
+    font-size: x-large;
+}
+
+.star-icon {
+    color: var(--accenthover);
+    font-size: larger;
+}

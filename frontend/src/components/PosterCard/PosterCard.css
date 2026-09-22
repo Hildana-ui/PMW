@@ -8,6 +8,13 @@
     
 }
 
+.emptyContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+}
+
 
 .poster-card {
     display: flex;
@@ -17,8 +24,8 @@
 
 img {
     width: 200px;
-    border-radius: 10%;
-    height: 340px;
+    border-radius: 7%;
+    height: 310px;
     
 }
 
@@ -33,3 +40,6 @@ img {
     background: rgba(0, 0, 0, 0.5);
 }
 
+.notFound {
+    color: var(--textPrimary);
+}

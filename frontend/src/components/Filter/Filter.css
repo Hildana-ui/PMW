@@ -1,0 +1,79 @@
+.hidden {
+    display: none;
+}
+
+.filter-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.filter-options {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.filter-title, .genre, .tone {
+    color: var(--textMuted);
+    font-size: 0.9rem;
+}
+
+.genre-filter, .tone-filter {
+    display: flex;
+    flex-direction: column;
+}
+
+.tone-filter {
+    margin-top: 4px;
+}
+
+.genre-lists, .tone-lists {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.genre-list, .tone-list {
+    border: 1px solid var(--chipBorder);
+    background: var(--chipBg);
+    width: fit-content;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: smaller;
+    color: var(--textSecondary);
+}
+
+.genre-lists span, .tone-lists span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-new-filter input {
+    width: 49vw;
+    border: 1px solid var(--chipBorder);
+    background: var(--chipBg);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.add-new-filter {
+    display: flex;
+    gap: 4px;
+    width: 49vw;
+}
+
+.add-new-filter button {
+    background: var(--accentSoft);
+}
+
+.add-new-filter button:active {
+    color: white;
+}
+
+[aria-pressed = "true"] {
+    color: white;
+    background: var(--accent);
+    border: 1px solid var(--accenthover);
+}

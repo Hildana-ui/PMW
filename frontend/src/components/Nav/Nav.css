@@ -11,19 +11,27 @@
     display: none;
 }
 
-.nav-btn {
-    border: 0.4px solid gainsboro;
+.nav button {
+    border: 1px solid var(--chipBorder);
     border-radius: 100px;
-    width: 70px;
-    height: 18px;
-    padding: 20px;
+    width: fit-content;
+    height: 14px;
+    padding: 17px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: white;
+    background: var(--surface);
+    color: var(--textSecondary);
 }
 
-button:active {
-    background: gray;
+.nav button.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.nav button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 

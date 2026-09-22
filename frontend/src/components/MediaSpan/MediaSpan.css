@@ -1,0 +1,25 @@
+.ssn input, .episodes input, .duration input {
+    border: 1px solid var(--chipBorder);
+    background: var(--chipBg);
+    padding: 10px;
+    border-radius: 10px;
+    color: grey;
+    font-size: smaller;
+}
+
+.duration input {
+    width: 49vw;
+}
+
+.series-container, .movie-container {
+    padding: 20px 0px;
+}
+
+.ssn input, .episodes input {
+    width: 23.4vw;
+}
+
+.series-container {
+    display: flex;
+    gap:8px;
+}

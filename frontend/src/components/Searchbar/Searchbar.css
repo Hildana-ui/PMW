@@ -1,0 +1,133 @@
+.body-container {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(var(--bgFrom), var(--bgTo));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+
+.search-container {
+    border: 1px solid var(--surfaceBorder) ;
+    width: 70vw;
+    height: 80vh;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--surface);
+}
+
+.result-row-container {
+    height: 400px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    display: grid;
+    grid-auto-rows: 70px;
+}
+
+.visually-hidden {
+    display: none;
+}
+
+input:focus, input {
+    outline: none;
+    font-size: medium;
+}
+
+.search input[type="text"] {
+    width: 100vw;
+    max-width: 700px;
+    box-sizing: border-box;
+}
+
+.search-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--surfaceBorder);
+    padding-bottom: 20px;
+    padding-left:20px;
+}
+
+#search {
+    border: none;
+    background: none;
+}
+
+.search {
+    font-size: large;
+    color: var(--textSecondary);
+}
+
+.cancel-btn {
+    justify-self: flex-end;
+    color: var(--textPrimary);
+    font-weight: bold;
+}
+
+.cancel-btn:hover {
+    cursor: pointer;
+}
+
+.cancel-btn:focus {
+    display: none;
+}
+
+.result-row {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.no-result {
+    place-self: center;
+    color: var(--textPrimary);
+}
+
+.result-row:hover {
+    cursor: pointer;
+}
+
+.result-row-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+}
+
+.status-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    border: 1px solid var(--accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.result-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.type-status {
+    display: flex;
+    gap: 7px;
+    color: var(--textPrimary);
+}
+
+.result-title {
+    color: var(--textPrimary);
+    font-size: large;
+}
+
+.wrap-search {
+    display: flex;
+    gap: 10px;
+}

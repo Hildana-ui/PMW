@@ -1,9 +1,16 @@
+import { createMediaMovie, createMediaSeries } from "../db/db.js";
 import { 
     getMediaByTitle, getMedia, getDropped,
     getWatching, getPriority,
     getRecommendation, getSeriesInfoByTitle,
     getToWatch, getAllDropped, getAllWatched,
-    getAllMedia,getAllToWatch,getAllWatching
+    getAllMedia,getAllToWatch,getAllWatching,
+    getWatched,
+    displaySearch,
+    searchResult,
+    getWatchingByContent,
+    getWatchedByContent,
+    getToWatchByContent
 } from "../db/queries/mediaQueries.js";
 
 export const getAllMediaController = async(req,res) => {
@@ -71,7 +78,7 @@ export const getAllWatchingController = async(req,res) => {
         const data = await getAllWatching();
 
         if (data.length == 0) {
-            return res.status(404).json({ messgae: "No watching history found." });
+            return res.status(404).json({ message: "No watching history found."});
         }
 
         return res.status(200).json({ succcess:true, data:data });
@@ -208,13 +215,14 @@ export const getMediaByTitleController = async(req, res) => {
 
 export const getWatchingByMediaController = async(req, res) => {
     try {
-        const mediaType = req.query.mediaType;
+        const mediaType = req.query.mediaType || null;
+        const contentType = req.query.contentType || null;
 
-        if (!mediaType) {
-            return res.status(400).json({ message: "Media type not specified." });
+        if (!mediaType && !contentType) {
+            return res.status(400).json({ message: "Specify mediaType and/or contentType, or use /media/watching/all." });
         }
 
-        const data = await getWatching(mediaType);
+        const data = await getWatching(mediaType, contentType);
 
         if (data.length == 0) {
             return res.status(404).json({ message: "Nothing on watching list." });
@@ -227,15 +235,35 @@ export const getWatchingByMediaController = async(req, res) => {
     }
 }
 
-export const getDroppedByMediaController = async(req, res) => {
-    try {
-        const mediaType = req.query.mediaType;
+export const getWatchingByContentController = async(req,res) => {
+    try{
+        const contentType = req.query.contentType;
 
-        if (!mediaType) {
-            return res.status(400).json({ message: "Media type not specified." });
+        if (!contentType) {return res.status(400).json({ message: "Content type not specified." })};
+        
+        const data = await getWatchingByContent(contentType);
+
+        if (data.length === 0) {
+            return res.status(404).json({ message: `No ${contentType} content on watching list.` })
         }
 
-        const data = await getDropped(mediaType);
+        return res.status(200).json({ success: true, data: data});
+    } catch(err) {
+        console.error("Getting watching list by content error: ", err);
+        return res.status(500).json({ message: "Internal Server Error" });
+    }
+}
+
+export const getDroppedByMediaController = async(req, res) => {
+    try {
+        const mediaType = req.query.mediaType || null;
+        const contentType = req.query.contentType || null;
+
+        if (!mediaType && !contentType) {
+            return res.status(400).json({ message: "Specify mediaType and/or contentType, or use /media/dropped/all." });
+        }
+
+        const data = await getDropped(mediaType, contentType);
 
         if (data.length == 0) {
             return res.status(404).json({ message: "Nothing on dropped list." });
@@ -248,15 +276,35 @@ export const getDroppedByMediaController = async(req, res) => {
     }
 }
 
-export const getWatchedByMediaController = async(req, res) => {
-    try {
-        const mediaType = req.query.mediaType;
+export const getDroppedByContentController = async(req,res) => {
+    try{
+        const contentType = req.query.contentType;
 
-        if (!mediaType) {
-            return res.status(400).json({ message: "Media type not specified." });
+        if (!contentType) {return res.status(400).json({ message: "Content type not specified." })};
+        
+        const data = await getDroppedByContent(contentType);
+
+        if (data.length === 0) {
+            return res.status(404).json({ message: `No ${contentType} content on dropped list.` })
         }
 
-        const data = await getWatched(mediaType);
+        return res.status(200).json({ success: true, data: data});
+    } catch(err) {
+        console.error("Getting dropped list by content error: ", err);
+        return res.status(500).json({ message: "Internal Server Error" });
+    }
+}
+
+export const getWatchedByMediaController = async(req, res) => {
+    try {
+        const mediaType = req.query.mediaType || null;
+        const contentType = req.query.contentType || null;
+
+        if (!mediaType && !contentType) {
+            return res.status(400).json({ message: "Specify mediaType and/or contentType, or use /media/watched/all." });
+        }
+
+        const data = await getWatched(mediaType, contentType);
 
         if (data.length == 0) {
             return res.status(404).json({ message: "Nothing on watched list." });
@@ -269,15 +317,35 @@ export const getWatchedByMediaController = async(req, res) => {
     }
 }
 
-export const getToWatchByMediaController = async(req, res) => {
-    try {
-        const mediaType = req.query.mediaType;
+export const getWatchedByContentController = async(req,res) => {
+    try{
+        const contentType = req.query.contentType;
 
-        if (!mediaType) {
-            return res.status(400).json({ message: "Media type not specified." });
+        if (!contentType) {return res.status(400).json({ message: "Content type not specified." })};
+        
+        const data = await getWatchedByContent(contentType);
+
+        if (data.length === 0) {
+            return res.status(404).json({ message: `No ${contentType} content on watched list.` })
         }
 
-        const data = await getToWatch(mediaType);
+        return res.status(200).json({ success: true, data: data});
+    } catch(err) {
+        console.error("Getting watched list by content error: ", err);
+        return res.status(500).json({ message: "Internal Server Error" });
+    }
+}
+
+export const getToWatchByMediaController = async(req, res) => {
+    try {
+        const mediaType = req.query.mediaType || null;
+        const contentType = req.query.contentType || null;
+
+        if (!mediaType && !contentType) {
+            return res.status(400).json({ message: "Specify mediaType and/or contentType, or use /media/to-watch/all." });
+        }
+
+        const data = await getToWatch(mediaType, contentType);
         if (data.length == 0) {
             return res.status(404).json({ message: "Nothing on to watch list." });
         }
@@ -285,6 +353,25 @@ export const getToWatchByMediaController = async(req, res) => {
         return res.status(200).json({ succcess: true, data: data });
     } catch(err) {
         console.error("Getting watch list error: ", err);
+        return res.status(500).json({ message: "Internal Server Error" });
+    }
+}
+
+export const getToWatchByContentController = async(req,res) => {
+    try{
+        const contentType = req.query.contentType;
+
+        if (!contentType) {return res.status(400).json({ message: "Content type not specified." })};
+        
+        const data = await getToWatchByContent(contentType);
+
+        if (data.length === 0) {
+            return res.status(404).json({ message: `No ${contentType} content on to watch list.` })
+        }
+
+        return res.status(200).json({ success: true, data: data});
+    } catch(err) {
+        console.error("Getting to-watch list by content error: ", err);
         return res.status(500).json({ message: "Internal Server Error" });
     }
 }
@@ -349,5 +436,65 @@ export const getSeriesInfoByTitleController = async(req, res) => {
     } catch(err) {
         console.error("Getting priority error: ", err);
         return res.status(500).json({ message: "Internal Server Error" });
+    }
+}
+
+export const postMedia = async (req,res) => {
+    try {
+        const media = req.body;
+
+        if(!media) {
+            return res.status(400).json({ message: "No input received."});
+        }
+
+        console.log(media);
+        console.log("POST /api/media CALLED");
+        if (media.mediaType === "movie") {
+            const post = await createMediaMovie(media.status,media.rating, media.title, media.contentType , media.genre, media.duration, media.url , media.description, media.tone)
+
+            return res.status(200).json({ success: true, data:post})
+        } else if (media.mediaType === "series") {
+            const post = await createMediaSeries(media.status, media.rating, media.title, media.contentType, media.genre, media.ssn, media.episode, media.url, media.description,media.tone)
+            return res.status(200).json({ success:true, data: post});
+        }
+    } catch(err) {
+        console.error("Failed adding media: ", err);
+        return res.status(500).json({message: "Internal Server Error"});
+    }
+
+
+}
+
+export const getSearchDisplay = async(req, res) => {
+    try {
+        const data = await displaySearch();
+
+        if (data.length === 0) {return res.status(404).json({message: "Nothing here."})};
+
+        return res.status(200).json({success: true, data: data});
+    } catch(err) {
+        console.error("Failed to load search display: ", err);
+        return res.status(500).json({message: "Internal Server Error"});
+    }
+}
+
+export const getSearchResult = async(req, res) => {
+    try {
+        const title = req.query.title;
+
+        if (!title) {
+            return res.status(400).json({ message: "Nothing to search."})
+        }
+
+        const data = await searchResult(title)
+
+        if (data.length === 0) {
+            return res.status(404).json({ message: "Not in list."})
+        }
+
+        return res.status(200).json({ success: true, data: data})
+    } catch(err) {
+        console.error("Failed to load search result: ", err);
+        return res.status(500).json({message: "Internal Server Error"});
     }
 }

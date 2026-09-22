@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import "./Header.css";
@@ -6,16 +7,23 @@ import "./Header.css";
 
 interface HeaderProps {
     status?: string;
+    media: string;
     handleSidebarClick: React.MouseEventHandler<HTMLDivElement>;
+    handleMediaType: React.ChangeEventHandler<HTMLSelectElement>;
 }
 
-export default function Header({ status, handleSidebarClick }: HeaderProps){
+export default function Header({
+    status,
+    media,
+    handleSidebarClick,
+    handleMediaType,
+}: HeaderProps) {
 
     return (
         <>
             <div className="header">
                 <div className="header-left">
-                    <div className="header-title" onClick={handleSidebarClick} >My Watchlist<i className="bi bi-stars"></i></div>
+                    <div className="header-title" onClick={handleSidebarClick} >My Watchlist<i className="bi bi-stars star-icon"></i></div>
                     <div className="header-status">
                         {status === "watched" && <span>Watched</span> }
                         { status === "watching" && <span>Watching</span> }
@@ -27,7 +35,12 @@ export default function Header({ status, handleSidebarClick }: HeaderProps){
 
                 <div className="header-right">
                     <div className="header-select-dropdown">
-                        <select  id="dropdown">
+                        <select
+                            id="dropdown"
+                            value={media}
+                            onChange={handleMediaType}
+                            className={media !== "All" ? "active" : undefined}
+                        >
                             <option value="All">All</option>
                             <option value="Movies">Movies</option>
                             <option value="Series">Series</option>

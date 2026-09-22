@@ -1,25 +1,34 @@
+import { useEffect, useState } from "react";
+
 interface AddFilterProps {
     filter: string | null;
+    handleAddFilter: (value:string, filter:string | null) => void;
+    resetCancel: number;
 }
 
-export default function AddFilter({ filter }: AddFilterProps) {
+export default function AddFilter({ filter, handleAddFilter, resetCancel }: AddFilterProps) {
+    useEffect(() => {
+                setValue("");
+    }, [resetCancel])
+
+    const [value, setValue]  = useState<string>("");
+
+
     return (
         <>
             <div className="add-new-filter">
                 { filter === "genre" ? (
                     <>
-                        <label htmlFor="genre">Genre</label><br></br>
-                        <input type="text" id="genre" name="genre" required></input>
+                        <input type="text" id="genre" name="genre" value={value} onChange={(event) => {setValue(event.target.value)}} required></input>
                     </>
                     
                 ) : (
                     <>
-                        <label htmlFor="tone">Tone</label><br></br>
-                        <input type="text" id="tone" name="tone" required></input>
+                        <input type="text" id="tone" name="tone" value={value} onChange={(event) => {setValue(event.target.value)}} required></input>
                     </>
                 )
                 }
-                <button className="add-btn">+Add</button>
+                <button type="button" className="add-btn" onClick={() => handleAddFilter(value, filter)}>+Add</button>
             </div>
         </>
     )

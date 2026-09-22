@@ -1,0 +1,198 @@
+.body-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-container {
+    height: 84vh;
+    width: 74vw;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    background: var(--surface);
+    border: 1px solid var(--surfaceBorder);
+}
+
+.hidden-input {
+    display: none;
+}
+
+.poster-upload {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--accentSoft);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: background 0.2s;
+}
+
+.poster-upload:hover {
+    background-color: var(--accent);
+}
+
+.main-container::-webkit-scrollbar , 
+.main-container::-webkit-scrollbar-track , 
+.main-container::-webkit-scrollbar-thumb {
+    width: 0;
+}
+
+.top-form {
+    position: sticky;
+    top: 0;
+    padding: 20px 14px ;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--surfaceBorder);
+    background: var(--surface);
+    color: var(--textPrimary);
+    font-weight: bold;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    width: 49vw;
+    justify-self: center;
+}
+
+.content-info {
+    display: flex;
+    flex-direction: column;
+    gap:  14px;
+}
+
+label {
+    color: var(--textMuted);
+    font-size: smaller;
+}
+
+input[type="text"], input[type="text"]:focus {
+    font-size: small;
+    font-weight: lighter;
+}
+
+.content-title > input[type="text"], .content-description textarea {
+    width: 49vw;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--chipBorder);
+    background: var(--chipBg);
+    padding: 8px 0px 8px 8px;
+    resize: none;
+    outline: none;
+}
+
+.content-description textarea {
+    height: 55px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+}
+
+.types {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 8px;
+    width: 49vw;
+}
+
+.media-type-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.media-type-toggle-btn span {
+    font-size: 0.9rem;
+    padding: 7px 34px;
+    border: 1px solid var(--chipBorder);
+    background: var(--chipBg);
+    border-radius: 13px;
+    color: var(--textSecondary);
+}
+
+.media-type-toggle-btn span:hover {
+    cursor: pointer;
+}
+
+.media-type-toggle-btn span.movie, .media-type-toggle-btn span.series {
+    background: var(--accent);
+    color: var(--surface);
+}
+
+.content-type select {
+    font-size: 0.9rem;
+    padding: 7px 4px 7px 10px;
+    border-radius: 10px;
+    width: 20vw;
+    background-color: var(--chipBg);
+}
+
+.poster-url {
+    padding: 8px 0px;
+}
+
+.poster-url input, .poster-url input:focus {
+    border:  1px solid var(--chipBorder);
+    border-radius: 10px;
+    background: var(--chipBg);
+    font-size: smaller;
+    font-weight: lighter;
+    padding: 10px;
+    width: 49vw;
+    height: 20px;
+}
+
+.form-btns {
+    position: sticky;
+    bottom: 0;
+    background: var(--surface);
+    display: flex;
+    justify-content: end;
+    margin-top: 14px;
+    padding: 14px 20px;
+    gap: 8px;
+    border-top: 1px solid var(--surfaceBorder);
+}
+
+.reset-btn {
+    color: var(--textSecondary);
+}
+
+.reset-btn:hover {
+    cursor: pointer;
+}
+
+.reset-btn:active, .submit-btn:active {
+    color: white;
+}
+
+.submit-btn {
+    background-color: var(--accentSoft);
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: var(--accent);
+}
+
+.content-form-cancel-btn:hover {
+    cursor: pointer;
+}
+

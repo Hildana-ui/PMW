@@ -1,48 +1,76 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import "./PosterCard.css";
-import AOT from "../../assets/Attack On Titan - Japanese Anime Poster (1).jpg";
-import AOT2 from "../../assets/42643527719181703.jpg";
-import FT from "../../assets/Fairy Tail volume 9.jpg";
-import Elsa from "../../assets/Elsa Scarlet.jpg";
+import { buildPostersUrl } from "./buildPostersUrl";
 
+interface PosterProps {
+    content: string;
+    status?: string;
+    media: string;
+}
 
 interface Poster {
     title: string;
-    img: string;
+    image: string;
+    id: number;
 }
 
-export default function PosterCard() {
+export default function PosterCard({ status, content, media }: PosterProps) {
+    const [posters, setPosters] = useState<Poster[]>([]);
 
-    const posters: Poster[] = [
-        {title: "Your Name", img: AOT},
-        {title: "Bleach", img: AOT2},
-        {title: "Naruto", img: Elsa},
-        {title: "Boruto", img: FT},
-        {title: "Hwarang", img: AOT},
-        {title: "ACOTAR", img: Elsa},
-        {title: "AOT", img: AOT2},
-        {title: "Love Island", img: FT},
-        {title: "Goodwill Hunting", img: AOT},
-        {title: "Sterling Point", img: AOT2}
-    ];
-    
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function loadPosters() {
+            const url = buildPostersUrl(status, content, media);
+
+            try {
+                const response = await fetch(url, { signal: controller.signal });
+                const data = await response.json();
+
+                if (response.ok) {
+                    setPosters(Array.isArray(data.data) ? data.data : []);
+                } else {
+                    setPosters([]);
+                }
+            } catch (err) {
+                if (err instanceof DOMException && err.name === "AbortError") {
+                    return;
+                }
+                setPosters([]);
+            }
+        }
+
+        loadPosters();
+
+        return () => controller.abort();
+    }, [status, content, media]);
+
     return (
         <>
-            
-            <div className="poster-container">
-                {posters.map((poster) => {
-                    return (
-                        <div className="poster-card">
-                            <Link to="/page"><span role="button" className="poster-img"><img src={poster.img}></img></span></Link>
-                            <div className="absolute-positioning">
-                                <div className="poster-title">{poster.title}</div>
+            <div className={posters.length === 0 ? "emptyContainer" : "poster-container"}>
+                {posters.length === 0 ? (
+                    <h1 className="notFound">
+                        {status === undefined
+                            ? "No history found."
+                            : `No ${status} history found.`}
+                    </h1>
+                ) : (
+                    posters.map((poster) => {
+                        return (
+                            <div className="poster-card" key={poster.id}>
+                                
+                                    <span role="button" className="poster-img">
+                                        <img src={poster.image} alt={poster.title}></img>
+                                    </span>
+                                
+                                <div className="absolute-positioning">
+                                    <div className="poster-title">{poster.title}</div>
+                                </div>
                             </div>
-                        </div>
-            
-                    )
-                })}
+                        );
+                    })
+                )}
             </div>
-            
         </>
-    )
+    );
 }

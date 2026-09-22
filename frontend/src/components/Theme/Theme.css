@@ -1,4 +1,107 @@
-button {
-    background: none;
-    border: none;
+:root {
+    --bgFrom: #fdf4ff;
+    --bgTo: #fce7f3;
+    --surface: #ffffff;
+    --surfaceBorder: #f3e8ff;
+    --textPrimary: #a855f7;
+    --textSecondary:#9333ea;
+    --textMuted: #c084fc;
+    --accent: #d946ef;
+    --accentSoft: #f5d0fe;
+    --accenthover: #c026d3;
+    --chipBg: #faf5ff;
+    --chipBorder: #e9d5ff;
+    --starColor: #fbbf24;
+    --headerBg: rgba(253, 244, 255, 0.9);
+    --sidebarBg: #faf5ff;
+    --scrollbar: #d946ef;
 }
+
+[data-theme="y2k-cybergirly"] {
+    --bgFrom: #0f0f1e;
+    --bgTo: #1a0a2e;
+    --surface: #1e1e3f;
+    --surfaceBorder: #7c3aed;
+    --textPrimary: #f0abfc;
+    --textSecondary:#e879f9;
+    --textMuted: #a855f7;
+    --accent: #ec4899;
+    --accentSoft: #831843;
+    --accenthover: #db2777;
+    --chipBg: #1e1e3f;
+    --chipBorder: #7c3aed;
+    --headerBg: rgba(15, 15, 30, 0.9);
+    --sidebarBg: #1a0a2e;
+    --scrollbar: #ec4899;
+}
+
+[data-theme="pastel-royalty"] {
+    --bgFrom: #fef3f2;
+    --bgTo: #fef9c3;
+    --surface: #ffffff;
+    --surfaceBorder: #fde68a;
+    --textPrimary: #b45309;
+    --textSecondary:#92400e;
+    --textMuted: #d97706;
+    --accent: #f59e0b;
+    --accentSoft: #fef3c7;
+    --accenthover: #d97706;
+    --chipBg: #fffbeb;
+    --chipBorder: #fde68a;
+    --headerBg: rgba(254, 243, 242, 0.9);
+    --sidebarBg: #fffbeb;
+    --scrollbar: #f59e0b;
+}
+
+[data-theme="barbie-core-brights"] {
+    --bgFrom: #ffe4f0;
+    --bgTo: #ffc0d9;
+    --surface: #ffffff;
+    --surfaceBorder: #ff9ecd;
+    --textPrimary: #e91e63;
+    --textSecondary:#c2185b;
+    --textMuted: #f06292;
+    --accent: #ff4081;
+    --accentSoft: #ffd6e7;
+    --accenthover: #e91e63;
+    --chipBg: #ffe4f0;
+    --chipBorder: #ff9ecd;
+    --starColor: #ffd54f;
+    --headerBg: rgba(255, 228, 240, 0.9) ;
+    --sidebarBg: #fff0f5;
+    --scrollbar: #ff4081;
+}
+
+[data-theme="malibu-escape"] {
+    --bgFrom: #e0f7fa;
+    --bgTo: #b2ebf2;
+    --surface: #ffffff;
+    --surfaceBorder: #80deea;
+    --textPrimary: #00838f;
+    --textSecondary:#006064;
+    --textMuted: #26c6da;
+    --accent: #00bcd4;
+    --accentSoft: #b2ebf2;
+    --accenthover: #00acc1;
+    --chipBg: #e0f7fa;
+    --chipBorder: #80deea;
+    --starColor: #ffd54f;
+    --headerBg: rgba(224, 247, 250, 0.9);
+    --sidebarBg: #e0f7fa;
+    --scrollbar: #00bcd4;
+}
+
+
+button {
+    color: var(--textSecondary);
+    text-align: start;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: none;
+}
+
+/* button:focus {
+    background: var(--accent);
+    color: var(--textSecondary);
+} */

@@ -1,0 +1,57 @@
+.status-container {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   margin-top: 20px;
+   justify-content: center;
+}
+
+.label {
+    font-size: smaller;
+    color: var(--textMuted);
+}
+
+.status {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.status span {
+    border: 1px solid var(--chipBorder);
+    border-radius: 13px;
+    background: var(--chipBg);
+    width: 12vw;
+    height: 30px;
+    color: var(--textSecondary);
+    font-size: smaller;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.status span:hover {
+    cursor: pointer;
+}
+
+.status span.red {
+  background: red;
+  color: white;
+}
+
+.status span.blue {
+  background: blue;
+  color: white;
+}
+
+.status span.purple {
+  background: purple;
+  color: white;
+}
+
+.status span.green {
+  background: greenyellow;
+  color: white;
+}
+
+
